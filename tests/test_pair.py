@@ -264,7 +264,7 @@ with transcript.open('a') as f:
         self.initialize()
         second = self.root/'pair-B.json'
         r = self.command('init', '--pair', str(second), '--thread', 'codex-B',
-                         '--task', 'Celo compatibility', '--workdir', str(self.work),
+                         '--task', 'Payment compatibility', '--workdir', str(self.work),
                          '--opus-model', 'claude-opus-5-5')
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertEqual(self.send().returncode, 0)
@@ -329,11 +329,12 @@ with transcript.open('a') as f:
         result = self.send()
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(json.loads(result.stdout)['result'], text)
+        self.assertEqual(json.loads(self.pair.read_text())['status'], 'ready')
 
     def test_codex_answer_with_unicode_line_separators_completes(self):
         # Codex prints non-ASCII raw; U+2028/U+2029 inside a JSON string are content, not row breaks.
         self.initialize_reverse()
-        text = 'Line one line two end'
+        text = 'Line one\u2028line two\u2029end'
         self.env.update(CODEX_ITEM_TEXT=text, CODEX_TRANSCRIPT_TEXT=text)
         result = self.send_reverse()
         self.assertEqual(result.returncode, 0, result.stderr)

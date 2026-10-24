@@ -40,7 +40,7 @@ You need Node.js **22.20+**, npm/npx and Git for this route. Run from the projec
 npx yamancan/skills
 ```
 
-Choose skills, then your agent. The shortcut includes Duo when you choose Orkestra, and telegram-context when you choose tg-cleanup or tg-summarize. Keep the recommended **Symlink** method so clients share installed files. Installation defaults to the current project; add `-g` for all your projects.
+Choose skills, then your agent. The shortcut includes Duo when you choose Orkestra, telegram-context when you choose tg-cleanup, and both telegram-context and tg-cleanup when you choose tg-summarize. Keep the recommended **Symlink** method so clients share installed files. Installation defaults to the current project; add `-g` for all your projects.
 
 For a specific skill in both clients:
 
@@ -73,7 +73,7 @@ You can also use Skills CLI directly:
 DISABLE_TELEMETRY=1 npx skills@latest add yamancan/skills
 ```
 
-The direct CLI does not include companions automatically: select both `duo` and `orkestra` when using Orkestra, and `telegram-context` with `tg-cleanup` or `tg-summarize`. Native plugins do not use the npm installer or its dependencies.
+The direct CLI does not include companions automatically: select both `duo` and `orkestra` when using Orkestra, `telegram-context` with `tg-cleanup`, and all three Telegram skills with `tg-summarize`. Native plugins do not use the npm installer or its dependencies.
 
 </details>
 

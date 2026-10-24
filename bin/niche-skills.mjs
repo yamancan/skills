@@ -14,7 +14,7 @@ function fail(message) {
   process.exit(2);
 }
 if (args.includes('--help') || args.includes('-h')) {
-  console.log(`Niche Skills — by Yaman Can\nUsage: npx yamancan/skills [options]\n\n--skill, -s NAME...  Select skills (* selects all); Orkestra includes Duo; tg-cleanup and tg-summarize include telegram-context\n--agent, -a NAME...  Choose agents, e.g. claude-code codex\n--global, -g        Install globally (default: current project)\n--copy              Copy instead of shared symlinks\n--yes, -y           Skip confirmation; requires explicit skills and agents\n--list, -l          List the collection without installing\n\nAvailable: ${catalog.join(', ')}\nUpdate: npx skills@latest update`);
+  console.log(`Niche Skills — by Yaman Can\nUsage: npx yamancan/skills [options]\n\n--skill, -s NAME...  Select skills (* selects all); Orkestra includes Duo; tg-cleanup and tg-summarize include the Telegram skills they read\n--agent, -a NAME...  Choose agents, e.g. claude-code codex\n--global, -g        Install globally (default: current project)\n--copy              Copy instead of shared symlinks\n--yes, -y           Skip confirmation; requires explicit skills and agents\n--list, -l          List the collection without installing\n\nAvailable: ${catalog.join(', ')}\nUpdate: npx skills@latest update`);
   process.exit(0);
 }
 for (let i = 0; i < args.length; i++) {
@@ -52,9 +52,10 @@ if (!listing && unattended && !forwarded.includes('--agent') && !forwarded.inclu
   fail('Choose target agents explicitly, e.g. --agent claude-code codex.');
 }
 const skills = new Set(selected.includes('*') ? catalog : selected);
-if (skills.has('orkestra')) skills.add('duo');
-// Both Telegram skills run the engine shipped in their telegram-context sibling.
-if (skills.has('tg-cleanup') || skills.has('tg-summarize')) skills.add('telegram-context');
+// Sibling skills a selection reads at run time: Orkestra drives Duo; the Telegram skills run
+// telegram-context's engine, and tg-summarize prepares raw exports through tg-cleanup.
+const companions = { orkestra: ['duo'], 'tg-cleanup': ['telegram-context'], 'tg-summarize': ['telegram-context', 'tg-cleanup'] };
+for (const name of [...skills]) for (const companion of companions[name] ?? []) skills.add(companion);
 if (skills.size) forwarded.push('--skill', ...skills);
 
 const installer = createRequire(import.meta.url).resolve('skills/bin/cli.mjs');

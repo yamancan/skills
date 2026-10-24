@@ -56,7 +56,7 @@ Turn a Telegram chat into context another AI can read: lossless text chunks firs
 | Summarize a prepared chat, or resume one | [**tg-summarize**](plugins/team/skills/tg-summarize/SKILL.md) | Writes chunk, period and overview summaries with source citations, one bounded job at a time. |
 | Do both in one go | [**Telegram Context**](plugins/team/skills/telegram-context/SKILL.md) | Runs preparation and summarization together, and ships the engine the other two use. |
 
-Packages stay on your machine and are not anonymized: they keep the names and text in the export.
+Packages stay on your machine and are not anonymized: they keep the names and text in the export. Summaries default to Turkish and Europe/Istanbul time; ask for another language or timezone when preparing.
 
 ## Install
 
@@ -100,7 +100,7 @@ Or use the GitHub shortcut:
 npx yamancan/skills
 ```
 
-Both open the same selection flow. Choosing Orkestra includes Duo; choosing tg-cleanup or tg-summarize includes telegram-context. See the [setup guide](docs/installation.md) for prerequisites, global installs, scripted commands, and other agents.
+Both open the same selection flow. Choosing Orkestra includes Duo; choosing a Telegram skill includes the sibling skills it reads. See the [setup guide](docs/installation.md) for prerequisites, global installs, scripted commands, and other agents.
 
 The Coding helpers support macOS/Linux with Python **3.9+** and Git; the Team skills need only Python **3.9+**. The npm route also needs Node.js **22.20+**. Bring your own coding tools and provider accounts; model calls can incur charges. Complete [first-use setup](docs/installation.md#set-up-once) for your chosen skill before delegating work.
 
