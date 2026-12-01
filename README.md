@@ -45,6 +45,7 @@ For Claude Code and Codex. Choose by the job you want done:
 | Give a focused task to OpenCode | [**Let Chinese**](skills/let-chinese/SKILL.md) | Runs a worker with your selected supported provider/model, or a free OpenCode model with no key; your main agent checks the result. |
 | Use Dolly 1 Security through Zro | [**Let Chinese Somehow**](skills/let-chinese-somehow/SKILL.md) | Runs the Zro/OpenCode route with automatic OpenCode approvals. |
 | Fix conflicting or missing agent instructions | [**Project Context**](skills/project-context/SKILL.md) | Audits the repository's instructions and proposes changes to its context. |
+| Find the bugs hiding behind green tests in an AI-written repo | [**Neon Fix This Shit**](skills/neon-fix-this-shit/SKILL.md) | Audits the repository, fixes only verified local defects and reports the rest. |
 
 ## Team
 
