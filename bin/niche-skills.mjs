@@ -3,7 +3,7 @@ import { spawnSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { createInterface } from 'node:readline/promises';
 
-const catalog = ['let-chinese', 'let-chinese-somehow', 'duo', 'orkestra', 'project-context',
+const catalog = ['let-chinese', 'let-chinese-somehow', 'duo', 'orkestra', 'project-context', 'neon-fix-this-shit',
   'telegram-context', 'tg-cleanup', 'tg-summarize'];
 const args = process.argv.slice(2);
 const selected = [];
