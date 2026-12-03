@@ -46,17 +46,20 @@ Before judging any code:
 
 ---
 
-## Step 3 — Audit Along 7 High-Signal Failure Modes
+## Step 3 — Audit Along 10 High-Signal Failure Modes
 
 Hunt strictly for concrete defects in these areas:
 
-1. **Silent fail-open & opt-in safety:** Missing required config, secrets, or inputs silently degrading into unsafe or broken fallback behavior instead of failing closed; optional parameters on safety-critical helpers that allow callers to omit protection without a compile/type error.
-2. **Boundary & environment leaks:** Non-production settings leaking into production paths; internal-only state or configuration crossing trust boundaries; sensitive operational details (personal emails, local paths, internal endpoints) committed in comments, docs, or configs.
+1. **Silent fail-open, opt-in safety & path parity:** Missing required config, secrets, or inputs silently degrading into unsafe or broken fallback behavior instead of failing closed; optional parameters on safety-critical helpers that allow callers to omit protection without a compile/type error; enforcing critical validation on the primary/server path while silently omitting it on a fallback, self-service, or client path.
+2. **Boundary, namespace & environment leaks:** Non-production settings leaking into production paths; internal-only state or configuration crossing trust boundaries; plaintext config variables sharing a namespace with deployment secrets so deploys collide or overwrite secrets; sensitive operational details (personal emails, local paths, internal endpoints) committed in comments, docs, or configs.
 3. **Wrong-layer enforcement & unbounded work:** Relying on optional or untrusted metadata as the sole guard for size, rate, memory, or authorization limits instead of enforcing bounds at the true layer that owns the resource and invariant.
-4. **Happy-path-only state & failure recovery:** Destructive actions lacking safeguards; stuck or inconsistent intermediate state after crashes, timeouts, or retries; concurrency or ordering races (stale work overwriting newer state); partial failures crashing instead of degrading cleanly; unhandled external I/O errors.
-5. **Structural decay & god-modules:** Genuinely overloaded, multi-responsibility files or classes that obscure invariants or prevent safe changes. *(Identify and propose splits only — do **not** auto-split in this pass.)*
-6. **Test & CI blind spots:** Tests that pass trivially without exercising the intended branch, over-mocked tests that diverge from real runtime behavior, missing error/boundary assertions, and modules/scripts omitted from typechecking, linting, or CI (or duplicated commands drifting across configs).
-7. **Docs & runbook drift:** Setup, build, or operational instructions that skip prerequisite build steps, omit half of a coupled configuration pair, cite wrong commands/outputs, or overstate guarantees the code does not enforce.
+4. **Happy-path-only state, retries & outage recovery:** Destructive actions lacking safeguards, or overwriting an active credential, token, or slot before the authorizing action commits (or without exclusion guards); turning transport or lookup errors into definitive negatives (e.g., coercing an I/O error into false or clearing an in-flight lock on a local timeout during an outage), causing settled operations to be marked failed or prompting duplicate non-idempotent side effects; concurrency or ordering races (stale work overwriting newer state); partial failures crashing instead of degrading cleanly; unhandled external I/O errors.
+5. **Self-choking limits, quota mismatches & noisy-neighbor exhaustion:** Trace every rate limit, quota, polling frequency, timeout, and budget/circuit-breaker end-to-end across one full legitimate peak user journey (such as a max-size batch or a team behind one shared office NAT/IP). Flag limits that mathematically contradict the product's own advertised capacity, unit mismatches (counting batches/requests instead of items), and shared global caps lacking per-tenant/per-owner sub-caps or threshold alerting.
+6. **Irreversible one-way doors & operational recovery traps:** Audit production configs for settings that permanently lock user identities, data, or deployments once the first live record exists (auth/passkey RP IDs, cookie scopes, canonical OAuth redirect origins, immutable init/schema parameters, permanent domain/key bindings). Flag operational recovery traps such as storing a kill-switch or maintenance flag inside the exact datastore targeted by point-in-time restore (so rollback silently re-enables live traffic), or missing expiry/TTL/archival monitoring on shared runtime dependencies.
+7. **Misleading UX guarantees & unverified recovery imports:** UI, email, or legal/privacy copy promising guarantees the system does not actually provide (e.g., claiming a public metadata export can recover lost credentials/access, promising automatic refunds/cleanup when manual action is required, or displaying stale hardcoded fallback costs/limits instead of live status); activating imported recovery or config metadata as a default target without verifying live possession of the underlying credential or authority.
+8. **Structural decay & god-modules:** Genuinely overloaded, multi-responsibility files or classes that obscure invariants or prevent safe changes. *(Identify and propose splits only — do **not** auto-split in this pass.)*
+9. **Test & CI blind spots:** Tests that pass trivially without exercising the intended branch, over-mocked tests that diverge from real runtime behavior, missing error/boundary assertions, and modules/scripts omitted from typechecking, linting, or CI (or duplicated commands drifting across configs).
+10. **Docs & runbook drift:** Setup, build, or operational instructions that skip prerequisite build steps, omit half of a coupled configuration pair, cite wrong commands/outputs, or overstate guarantees the code does not enforce.
 
 ---
 
@@ -64,7 +67,7 @@ Hunt strictly for concrete defects in these areas:
 
 Before keeping or fixing ANY candidate issue, verify it in actual code and discard ideas that match these tags:
 
-- **`SABOTAGE`**: Rewrites working code for style preference, breaks backwards/wire/schema compatibility, violates repo invariants, or swaps working pinned APIs for speculative alternatives.
+- **`SABOTAGE`**: Rewrites working code for style preference, breaks backwards/wire/schema compatibility, violates repo invariants, swaps working pinned APIs for speculative alternatives, or adds paranoid micro-quotas or friction that choke legitimate advertised user flows.
 - **`THEATER`**: Adds redundant checks already guaranteed by the compiler, type system, or runtime, removes harmless standard behavior/diagnostics, or adds heavy complexity for negligible real risk reduction.
 - **`WRONG_LAYER`**: Bolts workarounds onto an outer layer to compensate for missing validation at the core boundary, or introduces buffering/latency/complexity in the wrong layer.
 - **`INVALID`**: Misread control flow, nonexistent symbol/API, or contradicted by surrounding code.
@@ -91,6 +94,7 @@ Always leave untouched and move to **Needs Decision / Intentionally Skipped**:
 - God-module decompositions and broad refactors.
 - Public API, protocol, or schema changes.
 - Genuine architectural, product, or policy trade-offs.
+- Irreversible one-way production config choices (auth/origin scopes, immutable init parameters, permanent domain bindings) — always surface with explicit trade-offs before first live use rather than guessing silently.
 - Changes requiring unavailable external infrastructure, databases, live credentials, or runtime environments to verify (`Unverified / Needs Runtime Check`).
 
 ---
