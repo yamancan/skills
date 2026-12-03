@@ -1,0 +1,4 @@
+interface:
+  display_name: "Don't Sabotage"
+  short_description: "Audit an AI-written repo and fix only verified defects"
+  default_prompt: "Use $dont-sabotage to audit this repository and apply only minimal, verified fixes."

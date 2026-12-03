@@ -12,7 +12,7 @@ They're organized around the work: coding, building a startup, working with a te
 
 | Collection | What it's for | Status |
 | --- | --- | --- |
-| [**Coding**](#coding) | Delegate coding tasks, get a second review, and manage project context. | Available · 5 skills |
+| [**Coding**](#coding) | Delegate coding tasks, get a second review, and manage project context. | Available · 7 skills |
 | **Startup** | Work through startup decisions and the individual tools that support them. | Planned |
 | [**Team**](#team) | Keep shared work, decisions, and follow-ups clear. | Available · 3 skills |
 | **Very Niche** | Solve the oddly specific problems that keep coming back. | Planned |
@@ -46,6 +46,7 @@ For Claude Code and Codex. Choose by the job you want done:
 | Use Dolly 1 Security through Zro | [**Let Chinese Somehow**](skills/let-chinese-somehow/SKILL.md) | Runs the Zro/OpenCode route with automatic OpenCode approvals. |
 | Fix conflicting or missing agent instructions | [**Project Context**](skills/project-context/SKILL.md) | Audits the repository's instructions and proposes changes to its context. |
 | Find the bugs hiding behind green tests in an AI-written repo | [**Neon Fix This Shit**](skills/neon-fix-this-shit/SKILL.md) | Audits the repository, fixes only verified local defects and reports the rest. |
+| Prevent self-sabotage and silent bugs in an AI-written repo | [**Don't Sabotage**](skills/dont-sabotage/SKILL.md) | Audits the repository, fixes only verified local defects and reports the rest (same rules as Neon Fix This Shit under a clean name). |
 
 ## Team
 
